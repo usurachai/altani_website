@@ -163,3 +163,35 @@
 @utility revealed-fade {
   animation: reveal-in 0.9s ease-out both;
 }
+
+/* Hero load-in: staged rise + a soft settle for the product stage.
+   Toggled on mount so content is never permanently hidden. */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes hero-scale {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@utility hero-anim {
+  opacity: 0;
+}
+@utility hero-anim-on {
+  animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@utility hero-scale-on {
+  animation: hero-scale 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
