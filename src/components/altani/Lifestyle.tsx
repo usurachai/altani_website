@@ -10,8 +10,6 @@ function Block({
   h,
   p,
   reverse,
-  imgClassName = "",
-  bg = "bg-secondary",
 }: {
   img: string;
   alt: string;
@@ -19,8 +17,6 @@ function Block({
   h: string;
   p: string;
   reverse?: boolean;
-  imgClassName?: string;
-  bg?: string;
 }) {
   const { ref, seen } = useReveal<HTMLDivElement>(0.2);
   return (
@@ -30,16 +26,18 @@ function Block({
         reverse ? "lg:[&>div:first-child]:order-2" : ""
       }`}
     >
-      <div className={`overflow-hidden rounded-3xl ${bg} ${seen ? "revealed" : "reveal"}`}>
+      <div
+        className={`overflow-hidden rounded-[2rem] bg-secondary ${seen ? "revealed" : "reveal"}`}
+      >
         <img
           src={img}
           alt={alt}
           loading="lazy"
-          className={`h-full w-full transition-transform duration-[1.6s] hover:scale-[1.03] ${imgClassName}`}
+          className="aspect-[4/3] w-full object-contain p-8 transition-transform duration-[1.4s] hover:scale-[1.02] sm:p-14"
         />
       </div>
       <div className={seen ? "revealed" : "reveal"} style={{ animationDelay: "120ms" }}>
-        <p className="tracked text-[0.7rem] font-semibold text-foreground/60">{tag}</p>
+        <p className="tracked text-[0.7rem] font-semibold text-muted-foreground">{tag}</p>
         <h3 className="mt-3 text-balance text-3xl font-bold tracking-tight sm:text-5xl">{h}</h3>
         <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
           {p}
@@ -52,16 +50,14 @@ function Block({
 export function Lifestyle() {
   const t = useT();
   return (
-    <section className="bg-background py-28 sm:py-40">
-      <div className="mx-auto flex max-w-7xl flex-col gap-28 px-5 sm:px-8 sm:gap-40">
+    <section className="bg-white py-24 sm:py-32">
+      <div className="mx-auto flex max-w-7xl flex-col gap-24 px-5 sm:gap-32 sm:px-8">
         <Block
           img={greySideUrl}
           alt="ALTANI P1 side profile in Urban Grey"
           tag={t.lifestyle.tag1}
           h={t.lifestyle.h1}
           p={t.lifestyle.p1}
-          imgClassName="object-contain p-8 sm:p-14"
-          bg="bg-[oklch(0.95_0.005_270)]"
         />
         <Block
           img={campaignUrl}
@@ -70,8 +66,6 @@ export function Lifestyle() {
           h={t.lifestyle.h2}
           p={t.lifestyle.p2}
           reverse
-          imgClassName="object-contain p-8 sm:p-14"
-          bg="bg-secondary"
         />
       </div>
 
@@ -84,7 +78,7 @@ function MottoBanner() {
   const t = useT();
   const { ref, seen } = useReveal<HTMLDivElement>(0.3);
   return (
-    <div ref={ref} className="mt-28 bg-black py-28 sm:py-36">
+    <div ref={ref} className="mt-24 bg-black py-28 sm:mt-32 sm:py-36">
       <div className="mx-auto max-w-6xl px-5 text-center sm:px-8">
         <p className="tracked text-[0.7rem] font-semibold text-[var(--neon)]">ALTANI · MOTTO</p>
         <h3
@@ -94,7 +88,7 @@ function MottoBanner() {
         >
           {t.lifestyle.banner}
         </h3>
-        <p className="mt-6 text-sm tracking-[0.28em] text-white/55 sm:text-base">
+        <p className="mt-6 text-sm tracking-[0.28em] text-white/60 sm:text-base">
           {t.lifestyle.bannerSub}
         </p>
       </div>

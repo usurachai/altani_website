@@ -60,28 +60,25 @@ export function Reserve() {
   };
 
   const fieldClass =
-    "h-12 w-full rounded-xl border border-white/15 bg-white/5 px-4 text-white placeholder:text-white/40 outline-none transition focus:border-[var(--neon)] focus:bg-white/10";
+    "h-12 w-full rounded-xl border border-border bg-white px-4 text-foreground placeholder:text-muted-foreground/60 outline-none transition focus:border-[var(--foreground)]";
 
   return (
-    <section id="reserve" className="relative overflow-hidden bg-black py-28 text-white sm:py-36">
-      <div className="absolute inset-x-0 top-0 -z-0 h-72 bg-gradient-to-b from-[var(--neon)]/10 to-transparent" />
-      <div className="relative mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+    <section id="reserve" className="bg-white py-24 sm:py-32">
+      <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
-          <p className="tracked text-[0.7rem] font-semibold text-[var(--neon)]">
+          <p className="tracked text-[0.7rem] font-semibold text-muted-foreground">
             {t.reserve.eyebrow}
           </p>
           <h2 className="mt-3 text-balance text-4xl font-bold tracking-tight sm:text-6xl">
             {t.reserve.heading}
           </h2>
           <div className="mt-10">
-            <p className="text-xs uppercase tracking-[0.28em] text-white/60">Price</p>
-            <p className="mt-2 text-5xl font-bold text-[var(--neon)] sm:text-6xl">
-              {t.reserve.price}
-            </p>
+            <p className="text-xs uppercase tracking-[0.28em] text-muted-foreground">Price</p>
+            <p className="mt-2 text-5xl font-bold tracking-tight sm:text-6xl">{t.reserve.price}</p>
           </div>
           <ul className="mt-10 space-y-3">
             {t.reserve.includes.map((i, idx) => (
-              <li key={idx} className="flex items-start gap-3 text-white/75">
+              <li key={idx} className="flex items-start gap-3 text-muted-foreground">
                 <span className="mt-1.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[var(--neon)] text-black">
                   <svg
                     width="11"
@@ -90,6 +87,7 @@ export function Reserve() {
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="3"
+                    aria-hidden="true"
                   >
                     <path d="M5 12l4 4 10-10" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
@@ -102,13 +100,13 @@ export function Reserve() {
 
         <form
           onSubmit={onSubmit}
-          className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-10"
+          className="rounded-[1.75rem] border border-border bg-card p-6 shadow-[0_30px_80px_-50px_rgba(0,0,0,0.25)] sm:p-10"
           noValidate
         >
           {status === "error" && Object.keys(errors).length > 0 && (
             <div
               role="alert"
-              className="mb-5 rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-300"
+              className="mb-5 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700"
             >
               {t.reserve.errors.invalid}
             </div>
@@ -161,11 +159,11 @@ export function Reserve() {
                 aria-describedby={errors.color ? "color-error" : undefined}
                 onBlur={handleBlur("color")}
               >
-                <option value="" disabled className="bg-black">
+                <option value="" disabled>
                   —
                 </option>
                 {COLORS.map((c) => (
-                  <option key={c.id} value={c.id} className="bg-black">
+                  <option key={c.id} value={c.id}>
                     {lang === "en" ? c.nameEn : c.nameTh}
                   </option>
                 ))}
@@ -186,7 +184,7 @@ export function Reserve() {
           <button
             type="submit"
             disabled={status === "loading"}
-            className="mt-7 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--neon)] text-sm font-semibold text-black transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
+            className="mt-7 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--neon)] text-sm font-semibold text-black transition duration-200 hover:-translate-y-0.5 hover:brightness-[0.96] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
           >
             {status === "loading" ? (
               <>
@@ -203,7 +201,7 @@ export function Reserve() {
           {status === "ok" && (
             <p
               role="status"
-              className="mt-4 rounded-xl bg-[var(--neon)]/15 px-4 py-3 text-sm text-[var(--neon)]"
+              className="mt-4 rounded-xl border border-[var(--neon)]/40 bg-[var(--neon)]/15 px-4 py-3 text-sm font-medium"
             >
               {t.reserve.success}
             </p>
@@ -227,10 +225,12 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-white/60">{label}</span>
+      <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-muted-foreground">
+        {label}
+      </span>
       {children}
       {error && (
-        <span id={errorId} role="alert" className="mt-1.5 block text-xs text-red-400">
+        <span id={errorId} role="alert" className="mt-1.5 block text-xs text-red-600">
           {error}
         </span>
       )}

@@ -6,7 +6,7 @@ export function FAQ() {
   const t = useT();
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="bg-background py-28 sm:py-36">
+    <section className="bg-white py-24 sm:py-32">
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
         <div className="mb-12">
           <SectionHeading eyebrow={t.faq.eyebrow} title={t.faq.heading} align="center" />
@@ -25,12 +25,12 @@ export function FAQ() {
                 >
                   <span className="text-lg font-medium tracking-tight sm:text-xl">{item.q}</span>
                   <span
-                    className={`mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full border transition ${
+                    className={`mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full border transition duration-300 ${
                       isOpen
-                        ? "rotate-45 border-foreground bg-foreground text-background"
-                        : "border-border"
+                        ? "rotate-45 border-foreground bg-foreground text-white"
+                        : "border-border text-foreground"
                     }`}
-                    aria-hidden
+                    aria-hidden="true"
                   >
                     <svg
                       width="14"

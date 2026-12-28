@@ -40,30 +40,35 @@ export function Stats() {
   const { ref, seen } = useReveal<HTMLDivElement>(0.3);
 
   return (
-    <section className="bg-black py-24 text-white sm:py-32">
+    <section className="bg-white py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div ref={ref} className="mb-14 max-w-2xl">
-          <p className="tracked text-[0.7rem] text-[var(--neon)]">P1 · PERFORMANCE</p>
+        <div ref={ref} className="mb-16 max-w-2xl">
+          <p className="tracked text-[0.7rem] font-semibold text-muted-foreground">
+            P1 · PERFORMANCE
+          </p>
           <h2 className="mt-3 text-balance text-4xl font-bold tracking-tight sm:text-5xl">
             {t.stats.heading}
           </h2>
-          <p className="mt-4 text-white/60">{t.stats.sub}</p>
+          <p className="mt-4 text-muted-foreground">{t.stats.sub}</p>
         </div>
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-5 md:gap-x-10">
           {t.stats.items.map((it, i) => (
             <div
               key={i}
-              className="border-l pl-5 transition hover:border-[var(--neon)]"
-              style={{ borderColor: i === 0 ? "var(--ember)" : "rgba(255,255,255,0.15)" }}
+              className={`border-l pl-5 transition-colors duration-300 ${
+                i === 0 ? "border-[var(--ember)]" : "border-border hover:border-foreground/40"
+              }`}
             >
-              <div className="text-[clamp(2rem,4.5vw,3.4rem)] font-bold leading-none tracking-tight chrome-text">
+              <div className="text-[clamp(2rem,4.5vw,3.4rem)] font-bold leading-none tracking-tight">
                 <CountUp value={it.v} active={seen} />
                 {it.u && (
-                  <span className="ml-1 text-base font-medium text-[var(--neon)]">{it.u}</span>
+                  <span className="ml-1 text-base font-medium text-muted-foreground">{it.u}</span>
                 )}
               </div>
-              <div className="mt-3 text-xs uppercase tracking-wider text-white/60">{it.l}</div>
+              <div className="mt-3 text-xs uppercase tracking-wider text-muted-foreground">
+                {it.l}
+              </div>
             </div>
           ))}
         </div>

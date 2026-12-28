@@ -6,23 +6,23 @@ export function Specs() {
   const t = useT();
   const { ref, seen } = useReveal<HTMLDivElement>(0.15);
   return (
-    <section id="specs" className="bg-black py-28 text-white sm:py-36">
+    <section id="specs" className="bg-secondary/60 py-24 sm:py-32">
       <div ref={ref} className="mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeading eyebrow={t.specs.eyebrow} title={t.specs.heading} dark />
+        <SectionHeading eyebrow={t.specs.eyebrow} title={t.specs.heading} />
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-3xl bg-white/10 lg:grid-cols-3">
+        <div className="mt-14 grid gap-px overflow-hidden rounded-[1.75rem] border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
           {t.specs.groups.map((g, gi) => (
             <div
               key={gi}
-              className={`bg-black p-8 ${seen ? "revealed" : "reveal"}`}
-              style={{ animationDelay: `${gi * 120}ms` }}
+              className={`bg-white p-8 ${seen ? "revealed" : "reveal"}`}
+              style={{ animationDelay: `${gi * 110}ms` }}
             >
-              <p className="text-xs uppercase tracking-[0.28em] text-white/60">{g.name}</p>
+              <p className="tracked text-[0.68rem] font-semibold text-muted-foreground">{g.name}</p>
               <dl className="mt-6 space-y-5">
                 {g.rows.map(([k, v], ri) => (
-                  <div key={ri} className="border-b border-white/10 pb-4 last:border-0">
-                    <dt className="text-xs uppercase tracking-wider text-white/60">{k}</dt>
-                    <dd className="mt-1.5 text-lg font-medium text-white">{v}</dd>
+                  <div key={ri} className="border-b border-border pb-4 last:border-0">
+                    <dt className="text-xs uppercase tracking-wider text-muted-foreground">{k}</dt>
+                    <dd className="mt-1.5 text-lg font-semibold tracking-tight">{v}</dd>
                   </div>
                 ))}
               </dl>

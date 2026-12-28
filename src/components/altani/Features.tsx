@@ -11,7 +11,7 @@ const ICONS = [
     strokeWidth="1.5"
     strokeLinecap="round"
     strokeLinejoin="round"
-    key="0"
+    key={0}
   >
     <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
     <path d="M11 18.5h2" />
@@ -25,7 +25,7 @@ const ICONS = [
     strokeWidth="1.5"
     strokeLinecap="round"
     strokeLinejoin="round"
-    key="1"
+    key={1}
   >
     <path d="M4 14a8 8 0 0 1 14-5.3" />
     <path d="M20 10a8 8 0 0 1-14 5.3" />
@@ -39,7 +39,7 @@ const ICONS = [
     strokeWidth="1.5"
     strokeLinecap="round"
     strokeLinejoin="round"
-    key="2"
+    key={2}
   >
     <path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z" />
     <path d="M9.5 12.5l2 2 3.5-4" />
@@ -52,7 +52,7 @@ const ICONS = [
     strokeWidth="1.5"
     strokeLinecap="round"
     strokeLinejoin="round"
-    key="3"
+    key={3}
   >
     <circle cx="12" cy="12" r="9" />
     <path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18" />
@@ -63,32 +63,29 @@ export function Features() {
   const t = useT();
   const { ref, seen } = useReveal<HTMLDivElement>(0.2);
   return (
-    <section className="bg-secondary py-28 sm:py-36">
+    <section className="bg-white py-24 sm:py-32">
       <div ref={ref} className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading eyebrow={t.features.eyebrow} title={t.features.heading} />
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border bg-border md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-6 md:grid-cols-2">
           {t.features.items.map((f, i) => (
             <div
               key={i}
-              className={`group relative flex flex-col gap-6 overflow-hidden bg-card p-8 transition-all duration-500 hover:-translate-y-1 hover:bg-card/70 hover:shadow-[0_30px_60px_-30px_color-mix(in_oklab,var(--ember)_45%,transparent)] ${
+              className={`group relative flex flex-col gap-7 overflow-hidden rounded-[1.75rem] border border-border bg-card p-8 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/20 hover:shadow-[0_30px_60px_-40px_rgba(0,0,0,0.25)] sm:p-10 ${
                 seen ? "revealed" : "reveal"
               }`}
-              style={{ animationDelay: `${i * 90}ms` }}
+              style={{ animationDelay: `${i * 80}ms` }}
             >
-              {/* reflective sweep on hover */}
-              <span
-                aria-hidden
-                className="pointer-events-none absolute -inset-y-10 -left-1/3 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100"
-              />
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-foreground text-background transition group-hover:bg-[var(--neon)] group-hover:text-black group-hover:shadow-[0_0_30px_-2px_var(--neon)]">
+              <div className="grid h-12 w-12 place-items-center rounded-full bg-secondary text-foreground transition-colors duration-300 group-hover:bg-[var(--neon)] group-hover:text-black">
                 <span aria-hidden="true" className="h-6 w-6">
                   {ICONS[i]}
                 </span>
               </div>
               <div>
-                <h3 className="text-lg font-semibold tracking-tight">{f.t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.d}</p>
+                <h3 className="text-xl font-semibold tracking-tight">{f.t}</h3>
+                <p className="mt-2 max-w-md text-[0.95rem] leading-relaxed text-muted-foreground">
+                  {f.d}
+                </p>
               </div>
             </div>
           ))}

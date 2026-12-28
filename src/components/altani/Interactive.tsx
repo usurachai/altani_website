@@ -18,8 +18,7 @@ export function ScrollProgress() {
         className="h-full origin-left transition-[width] duration-100"
         style={{
           width: `${p * 100}%`,
-          background:
-            "linear-gradient(90deg, var(--ember), var(--neon) 60%, var(--gold))",
+          background: "linear-gradient(90deg, var(--ember), var(--neon) 60%, var(--gold))",
           boxShadow: "0 0 12px color-mix(in oklab, var(--neon) 60%, transparent)",
         }}
       />
@@ -46,7 +45,10 @@ export function CursorSpotlight() {
     const el = ref.current;
     if (!el) return;
     let raf = 0;
-    let tx = 0, ty = 0, x = 0, y = 0;
+    let tx = 0,
+      ty = 0,
+      x = 0,
+      y = 0;
     const onMove = (e: MouseEvent) => {
       tx = e.clientX;
       ty = e.clientY;
@@ -74,11 +76,11 @@ export function CursorSpotlight() {
     <div
       ref={ref}
       aria-hidden
-      className="pointer-events-none fixed left-0 top-0 z-[55] h-[440px] w-[440px] rounded-full opacity-60 mix-blend-screen"
+      className="pointer-events-none fixed left-0 top-0 z-[55] h-[440px] w-[440px] rounded-full opacity-35"
       style={{
         background:
-          "radial-gradient(closest-side, color-mix(in oklab, var(--neon) 35%, transparent), transparent 70%)",
-        filter: "blur(20px)",
+          "radial-gradient(closest-side, color-mix(in oklab, var(--neon) 30%, transparent), transparent 70%)",
+        filter: "blur(24px)",
       }}
     />
   );
