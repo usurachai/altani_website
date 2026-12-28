@@ -107,7 +107,7 @@ export function NavBar() {
                 {labels[k]}
                 <span
                   aria-hidden
-                  className={`absolute -bottom-1.5 left-0 right-0 h-0.5 rounded-full bg-[var(--foreground)] transition-all duration-300 origin-left ${
+                  className={`absolute -bottom-1.5 left-0 right-0 h-0.5 rounded-full bg-[var(--blue)] transition-all duration-300 origin-left ${
                     isActive ? "scale-x-100" : "scale-x-0"
                   }`}
                 />
@@ -136,7 +136,7 @@ export function NavBar() {
           </div>
           <a
             href="#reserve"
-            className="hidden rounded-full bg-[var(--neon)] px-5 py-2.5 text-[0.82rem] font-semibold text-black transition duration-200 hover:-translate-y-0.5 hover:brightness-[0.96] sm:inline-flex"
+            className="hidden rounded-full bg-[var(--blue)] px-6 py-2.5 text-[0.82rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--blue-deep)] sm:inline-flex"
           >
             {labels.reserve}
           </a>

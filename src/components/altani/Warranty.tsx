@@ -18,12 +18,12 @@ export function Warranty() {
           {t.warranty.items.map((it, i) => (
             <div
               key={i}
-              className={`relative overflow-hidden rounded-[1.5rem] border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/20 hover:shadow-[0_30px_60px_-50px_rgba(0,0,0,0.3)] ${
+              className={`relative overflow-hidden rounded-[1rem] border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--blue)] ${
                 seen ? "revealed" : "reveal"
               }`}
               style={{ animationDelay: `${i * 90}ms` }}
             >
-              <div className="tracked text-[0.68rem] text-muted-foreground">
+              <div className="kicker font-normal text-muted-foreground">
                 {String(i + 1).padStart(2, "0")}
               </div>
               <div className="mt-6 text-xl font-semibold tracking-tight">{it.t}</div>
@@ -32,7 +32,7 @@ export function Warranty() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[1.75rem] bg-foreground p-7 text-white sm:p-10">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[1rem] bg-[var(--blue)] p-7 text-white sm:p-10">
           <div className="flex items-center gap-4">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[var(--neon)] text-black">
               <svg
@@ -51,7 +51,7 @@ export function Warranty() {
           </div>
           <a
             href="#reserve"
-            className="rounded-full bg-[var(--neon)] px-6 py-3 text-sm font-semibold text-black transition duration-200 hover:-translate-y-0.5 hover:brightness-[0.96]"
+            className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-[var(--blue)] transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--neon)] hover:text-black"
           >
             {t.nav.reserve} →
           </a>

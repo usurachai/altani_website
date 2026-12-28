@@ -35,7 +35,7 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="tracked text-[0.68rem] font-semibold text-muted-foreground">Contact</p>
+            <p className="kicker font-normal text-muted-foreground">Contact</p>
             <div className="mt-4 space-y-2 text-sm text-foreground/70">
               <p>{t.footer.address}</p>
               <p>hello@altani.co.th</p>
@@ -44,7 +44,7 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="tracked text-[0.68rem] font-semibold text-muted-foreground">Follow</p>
+            <p className="kicker font-normal text-muted-foreground">Follow</p>
             <div className="mt-4 flex gap-3">
               {SOCIALS.map((s) => (
                 <a

@@ -66,14 +66,12 @@ export function Reserve() {
     <section id="reserve" className="bg-white py-24 sm:py-32">
       <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
-          <p className="tracked text-[0.7rem] font-semibold text-muted-foreground">
-            {t.reserve.eyebrow}
-          </p>
+          <p className="kicker font-medium text-muted-foreground">{t.reserve.eyebrow}</p>
           <h2 className="mt-3 text-balance text-4xl font-bold tracking-tight sm:text-6xl">
             {t.reserve.heading}
           </h2>
           <div className="mt-10">
-            <p className="text-xs uppercase tracking-[0.28em] text-muted-foreground">Price</p>
+            <p className="kicker font-normal text-muted-foreground">Price</p>
             <p className="display mt-2 text-5xl font-bold tracking-tight sm:text-6xl">
               {t.reserve.price}
             </p>
@@ -186,7 +184,7 @@ export function Reserve() {
           <button
             type="submit"
             disabled={status === "loading"}
-            className="mt-7 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--neon)] text-sm font-semibold text-black transition duration-200 hover:-translate-y-0.5 hover:brightness-[0.96] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
+            className="mt-7 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--blue)] text-sm font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--blue-deep)] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
           >
             {status === "loading" ? (
               <>
@@ -203,7 +201,7 @@ export function Reserve() {
           {status === "ok" && (
             <p
               role="status"
-              className="mt-4 rounded-xl border border-[var(--neon)]/40 bg-[var(--neon)]/15 px-4 py-3 text-sm font-medium"
+              className="mt-4 rounded-xl border border-[var(--blue)]/30 bg-[var(--blue)]/10 px-4 py-3 text-sm font-medium text-[var(--blue-deep)]"
             >
               {t.reserve.success}
             </p>

@@ -67,7 +67,7 @@ export function Colors() {
 
         <div className="mt-16 grid items-center gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
           {/* Gallery — crossfades between colorways and views */}
-          <div className="relative overflow-hidden rounded-[2rem] bg-secondary shadow-[0_40px_100px_-60px_rgba(0,0,0,0.25)]">
+          <div className="relative overflow-hidden rounded-[1.5rem] bg-secondary shadow-[0_40px_100px_-60px_rgba(0,0,0,0.25)]">
             <img
               key={`${c.id}-${view}`}
               src={view === "front" ? c.front : c.side}
@@ -85,7 +85,7 @@ export function Colors() {
                 </p>
               </div>
             </div>
-            <span className="absolute right-5 top-5 rounded-full bg-white/90 px-3 py-1 text-[0.7rem] font-semibold tracking-widest text-muted-foreground shadow-sm backdrop-blur">
+            <span className="kicker absolute right-5 top-5 rounded-full bg-white/90 px-3 py-1 text-[0.62rem] font-normal text-muted-foreground shadow-sm backdrop-blur">
               {String(active + 1).padStart(2, "0")} / {String(COLORS.length).padStart(2, "0")}
             </span>
           </div>
@@ -120,7 +120,7 @@ export function Colors() {
                   </span>
                   <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border transition">
                     {isActive && (
-                      <span className="grid h-5 w-5 place-items-center rounded-full bg-[var(--neon)] text-black">
+                      <span className="grid h-5 w-5 place-items-center rounded-full bg-[var(--blue)] text-white">
                         <Check />
                       </span>
                     )}

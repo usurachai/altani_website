@@ -27,7 +27,7 @@ function Block({
       }`}
     >
       <div
-        className={`overflow-hidden rounded-[2rem] bg-secondary ${seen ? "revealed" : "reveal"}`}
+        className={`overflow-hidden rounded-[1.5rem] bg-secondary ${seen ? "revealed" : "reveal"}`}
       >
         <img
           src={img}
@@ -37,8 +37,8 @@ function Block({
         />
       </div>
       <div className={seen ? "revealed" : "reveal"} style={{ animationDelay: "120ms" }}>
-        <p className="tracked text-[0.7rem] font-semibold text-muted-foreground">{tag}</p>
-        <h3 className="mt-3 text-balance text-3xl font-bold tracking-tight sm:text-5xl">{h}</h3>
+        <p className="kicker font-medium text-muted-foreground">{tag}</p>
+        <h3 className="mt-4 text-balance text-3xl font-bold tracking-tight sm:text-5xl">{h}</h3>
         <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
           {p}
         </p>
@@ -78,9 +78,9 @@ function MottoBanner() {
   const t = useT();
   const { ref, seen } = useReveal<HTMLDivElement>(0.3);
   return (
-    <div ref={ref} className="mt-24 bg-black py-28 sm:mt-32 sm:py-36">
+    <div ref={ref} className="mt-24 bg-[#141414] py-28 sm:mt-32 sm:py-36">
       <div className="mx-auto max-w-6xl px-5 text-center sm:px-8">
-        <p className="tracked text-[0.7rem] font-semibold text-[var(--neon)]">ALTANI · MOTTO</p>
+        <p className="kicker font-medium text-[var(--neon)]">ALTANI · MOTTO</p>
         <h3
           className={`mt-5 text-balance text-[clamp(2rem,6vw,5rem)] font-bold leading-tight text-white ${
             seen ? "revealed" : "reveal"
@@ -88,9 +88,7 @@ function MottoBanner() {
         >
           {t.lifestyle.banner}
         </h3>
-        <p className="mt-6 text-sm tracking-[0.28em] text-white/60 sm:text-base">
-          {t.lifestyle.bannerSub}
-        </p>
+        <p className="kicker mt-6 text-sm font-normal text-white/55">{t.lifestyle.bannerSub}</p>
       </div>
     </div>
   );

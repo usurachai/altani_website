@@ -29,10 +29,7 @@ export function Hero() {
         {/* Copy — left on desktop, above the product on mobile */}
         <div className="text-center lg:text-left">
           <span
-            {...rise(
-              0,
-              "tracked inline-flex items-center gap-2 text-[0.78rem] font-semibold text-foreground/70",
-            )}
+            {...rise(0, "kicker inline-flex items-center gap-2 font-medium text-muted-foreground")}
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--neon)]" aria-hidden="true" />
             {t.hero.eyebrow}
@@ -41,13 +38,13 @@ export function Hero() {
           <h1
             {...rise(
               90,
-              "mx-auto mt-6 text-balance text-[clamp(3rem,8vw,7.5rem)] font-bold leading-[0.92] tracking-[-0.02em] lg:mx-0",
+              "mx-auto mt-6 text-balance text-[clamp(3rem,8vw,7.5rem)] font-bold leading-[0.95] tracking-[-0.02em] lg:mx-0",
             )}
           >
-            <span className="bg-gradient-to-b from-foreground via-foreground to-foreground/55 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-b from-foreground via-foreground to-foreground/60 bg-clip-text text-transparent">
               {t.hero.title}
             </span>
-            <span className="block pt-2 text-[0.4em] font-light tracking-[0.3em] text-foreground/80">
+            <span className="kicker mt-5 block text-[1.1rem] font-medium tracking-[0.3em] text-foreground/75">
               {t.hero.titleSub}
             </span>
           </h1>
@@ -66,13 +63,13 @@ export function Hero() {
           >
             <a
               href="#reserve"
-              className="rounded-full bg-[var(--neon)] px-8 py-4 text-base font-semibold text-black transition duration-200 hover:-translate-y-0.5 hover:brightness-[0.96]"
+              className="rounded-full bg-[var(--blue)] px-9 py-4 text-base font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--blue-deep)]"
             >
               {t.hero.cta1}
             </a>
             <a
               href="#specs"
-              className="rounded-full border border-border bg-white px-8 py-4 text-base font-medium text-foreground transition duration-200 hover:border-foreground/50 hover:bg-secondary"
+              className="rounded-full border border-border bg-white px-9 py-4 text-base font-medium text-foreground transition duration-200 hover:border-foreground/60 hover:bg-secondary"
             >
               {t.hero.cta2}
             </a>
@@ -88,10 +85,10 @@ export function Hero() {
             <div className="relative">
               <div
                 aria-hidden="true"
-                className="absolute -inset-5 -z-10 rounded-[3.5rem] bg-[radial-gradient(58%_58%_at_50%_42%,color-mix(in_oklab,var(--neon)_30%,transparent),transparent_72%)] blur-2xl"
+                className="absolute -inset-5 -z-10 rounded-[3rem] bg-[radial-gradient(58%_58%_at_50%_42%,color-mix(in_oklab,var(--blue)_22%,transparent),transparent_72%)] blur-2xl"
               />
               <div
-                className="relative overflow-hidden rounded-[2.5rem] bg-secondary shadow-[0_50px_120px_-55px_rgba(0,0,0,0.35)] will-change-transform"
+                className="relative overflow-hidden rounded-[1.5rem] bg-secondary shadow-[0_40px_100px_-55px_rgba(0,0,0,0.3)] will-change-transform"
                 style={{
                   transform: `translate3d(0, ${y * -0.05}px, 0)`,
                 }}
@@ -103,16 +100,22 @@ export function Hero() {
                   loading="eager"
                   fetchPriority="high"
                 />
-                <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-white/85 px-3 py-1.5 text-[0.68rem] font-semibold tracking-[0.24em] text-foreground backdrop-blur">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--ember)]" aria-hidden="true" />
-                  P1 · ELECTRIC
+                <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 backdrop-blur">
+                  <span className="kicker text-sm font-normal">
+                    <span
+                      className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[var(--ember)]"
+                      aria-hidden="true"
+                    />
+                    P1 · ELECTRIC
+                  </span>
                 </div>
                 <div className="absolute bottom-4 right-4 hidden rounded-2xl border border-border bg-white/90 px-4 py-3 text-right shadow-sm backdrop-blur sm:block">
-                  <p className="text-[0.62rem] uppercase tracking-[0.24em] text-muted-foreground">
+                  <p className="kicker text-[0.6rem] font-normal text-muted-foreground">
                     Top Speed
                   </p>
                   <p className="mt-0.5 text-2xl font-bold">
-                    105 <span className="text-sm font-medium text-muted-foreground">km/h</span>
+                    105{" "}
+                    <span className="kicker text-xs font-normal text-muted-foreground">km/h</span>
                   </p>
                 </div>
               </div>

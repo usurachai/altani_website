@@ -31,41 +31,44 @@
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-neon: var(--neon);
-  --font-sans: "Prompt", "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Chakra Petch", "Prompt", ui-sans-serif, system-ui, sans-serif;
+  --color-brand: var(--blue);
+  --font-sans: "Space Grotesk", "Prompt", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Prompt", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", monospace;
 }
 
 :root {
-  --radius: 0.75rem;
+  --radius: 1rem;
 
-  /* ALTANI brand */
-  --ink: oklch(0.14 0.005 270); /* near-black */
-  --ink-soft: oklch(0.22 0.005 270);
-  --neon: oklch(0.9 0.24 130); /* electric lime — CTA accent only */
+  /* Reference-style palette (gross-zerkleinerer.de): ink + vivid blue + lime */
+  --ink: oklch(0.28 0.01 270); /* ~#282828 — primary text */
+  --ink-soft: oklch(0.38 0.01 270);
+  --blue: oklch(0.56 0.23 256); /* ~#0063ff — brand primary */
+  --blue-deep: oklch(0.5 0.21 256); /* hover */
+  --neon: oklch(0.93 0.24 126); /* ~#d6ff41 — lime accent */
   --silver: oklch(0.82 0.005 270);
   --ember: oklch(0.62 0.24 25); /* small status accents */
-  --gold: oklch(0.78 0.12 80);
 
-  /* Apple-style light, product-led surfaces */
+  /* Light, product-led surfaces */
   --background: oklch(1 0 0);
   --foreground: var(--ink);
   --card: oklch(1 0 0);
   --card-foreground: var(--ink);
   --popover: oklch(1 0 0);
   --popover-foreground: var(--ink);
-  --primary: var(--ink);
+  --primary: var(--blue);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.965 0.004 260);
+  --secondary: oklch(0.957 0.004 270); /* ~#f3f2f2 */
   --secondary-foreground: var(--ink);
-  --muted: oklch(0.965 0.004 260);
-  --muted-foreground: oklch(0.45 0.01 260); /* Apple gray ~#6e6e73 */
+  --muted: oklch(0.957 0.004 270);
+  --muted-foreground: oklch(0.46 0.014 270); /* ~#6b6969 */
   --accent: var(--neon);
   --accent-foreground: var(--ink);
   --destructive: oklch(0.6 0.22 27);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.9 0.005 260);
-  --input: oklch(0.9 0.005 260);
-  --ring: var(--neon);
+  --border: oklch(0.89 0.005 270);
+  --input: oklch(0.89 0.005 270);
+  --ring: var(--blue);
 }
 
 @layer base {
@@ -81,10 +84,9 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
   }
-  /* Brand display voice for headlines — LED-techno Chakra Petch */
+  /* Brand display voice for headlines — geometric, confident */
   h1,
   h2,
   h3,
@@ -127,13 +129,21 @@
   text-wrap: balance;
 }
 
-@utility display {
-  font-family: var(--font-display);
-}
-
 @utility tracked {
   letter-spacing: 0.18em;
   text-transform: uppercase;
+}
+
+/* Mono technical kickers — the reference site's signature label voice */
+@utility kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@utility display {
+  font-family: var(--font-display);
 }
 
 @utility hairline {
@@ -149,7 +159,7 @@
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translateY(26px);
+    transform: translateY(22px);
   }
   to {
     opacity: 1;
@@ -169,10 +179,10 @@
   opacity: 0;
 }
 @utility revealed {
-  animation: reveal-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @utility revealed-fade {
-  animation: reveal-in 0.9s ease-out both;
+  animation: reveal-in 0.7s ease-out both;
 }
 
 /* Hero load-in: staged rise + a soft settle for the product stage.
@@ -180,7 +190,7 @@
 @keyframes hero-rise {
   from {
     opacity: 0;
-    transform: translateY(26px);
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
@@ -190,7 +200,7 @@
 @keyframes hero-scale {
   from {
     opacity: 0;
-    transform: translateY(26px) scale(0.985);
+    transform: translateY(24px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -201,8 +211,8 @@
   opacity: 0;
 }
 @utility hero-anim-on {
-  animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @utility hero-scale-on {
-  animation: hero-scale 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-scale 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

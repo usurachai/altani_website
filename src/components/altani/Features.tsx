@@ -1,6 +1,7 @@
 import { useT } from "@/lib/i18n";
 import { useReveal } from "@/hooks/use-reveal";
 import { SectionHeading } from "./Section";
+import blackFrontUrl from "@/assets/altani/black-front.jpg";
 
 const ICONS = [
   // app
@@ -63,20 +64,29 @@ export function Features() {
   const t = useT();
   const { ref, seen } = useReveal<HTMLDivElement>(0.2);
   return (
-    <section className="bg-white py-24 sm:py-32">
-      <div ref={ref} className="mx-auto max-w-7xl px-5 sm:px-8">
+    <section className="relative overflow-hidden bg-secondary py-24 sm:py-32">
+      {/* Ghosted product behind the feature grid */}
+      <img
+        src={blackFrontUrl}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="pointer-events-none absolute -right-10 top-1/2 hidden h-[130%] w-auto -translate-y-1/2 object-contain opacity-[0.06] lg:block"
+      />
+
+      <div ref={ref} className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading eyebrow={t.features.eyebrow} title={t.features.heading} />
 
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           {t.features.items.map((f, i) => (
             <div
               key={i}
-              className={`group relative flex flex-col gap-7 overflow-hidden rounded-[1.75rem] border border-border bg-card p-8 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/20 hover:shadow-[0_30px_60px_-40px_rgba(0,0,0,0.25)] sm:p-10 ${
+              className={`group relative flex flex-col gap-7 overflow-hidden rounded-[1rem] border border-border bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--blue)] hover:shadow-[0_30px_60px_-45px_color-mix(in_oklab,var(--blue)_55%,transparent)] sm:p-10 ${
                 seen ? "revealed" : "reveal"
               }`}
               style={{ animationDelay: `${i * 80}ms` }}
             >
-              <div className="grid h-12 w-12 place-items-center rounded-full bg-secondary text-foreground transition-colors duration-300 group-hover:bg-[var(--neon)] group-hover:text-black">
+              <div className="grid h-12 w-12 place-items-center rounded-full bg-secondary text-foreground transition-colors duration-300 group-hover:bg-[var(--blue)] group-hover:text-white">
                 <span aria-hidden="true" className="h-6 w-6">
                   {ICONS[i]}
                 </span>

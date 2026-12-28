@@ -43,13 +43,11 @@ export function Stats() {
     <section className="bg-white py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div ref={ref} className="mb-16 max-w-2xl">
-          <p className="tracked text-[0.7rem] font-semibold text-muted-foreground">
-            P1 · PERFORMANCE
-          </p>
-          <h2 className="mt-3 text-balance text-4xl font-bold tracking-tight sm:text-5xl">
+          <p className="kicker font-medium text-muted-foreground">P1 · PERFORMANCE</p>
+          <h2 className="mt-4 text-balance text-4xl font-bold tracking-tight sm:text-6xl">
             {t.stats.heading}
           </h2>
-          <p className="mt-4 text-muted-foreground">{t.stats.sub}</p>
+          <p className="mt-5 text-lg text-muted-foreground">{t.stats.sub}</p>
         </div>
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-5 md:gap-x-10">
@@ -57,7 +55,7 @@ export function Stats() {
             <div
               key={i}
               className={`border-l pl-5 transition-colors duration-300 ${
-                i === 0 ? "border-[var(--ember)]" : "border-border hover:border-foreground/40"
+                i === 0 ? "border-[var(--blue)]" : "border-border hover:border-foreground/40"
               }`}
             >
               <div className="display text-[clamp(2rem,4.5vw,3.4rem)] font-bold leading-none tracking-tight">
@@ -66,7 +64,7 @@ export function Stats() {
                   <span className="ml-1 text-base font-medium text-muted-foreground">{it.u}</span>
                 )}
               </div>
-              <div className="mt-3 text-xs uppercase tracking-wider text-muted-foreground">
+              <div className="kicker mt-3 text-[0.62rem] font-normal text-muted-foreground">
                 {it.l}
               </div>
             </div>
