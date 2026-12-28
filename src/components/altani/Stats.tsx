@@ -60,7 +60,7 @@ export function Stats() {
                 i === 0 ? "border-[var(--ember)]" : "border-border hover:border-foreground/40"
               }`}
             >
-              <div className="text-[clamp(2rem,4.5vw,3.4rem)] font-bold leading-none tracking-tight">
+              <div className="display text-[clamp(2rem,4.5vw,3.4rem)] font-bold leading-none tracking-tight">
                 <CountUp value={it.v} active={seen} />
                 {it.u && (
                   <span className="ml-1 text-base font-medium text-muted-foreground">{it.u}</span>

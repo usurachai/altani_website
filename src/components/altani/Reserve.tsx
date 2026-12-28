@@ -74,7 +74,9 @@ export function Reserve() {
           </h2>
           <div className="mt-10">
             <p className="text-xs uppercase tracking-[0.28em] text-muted-foreground">Price</p>
-            <p className="mt-2 text-5xl font-bold tracking-tight sm:text-6xl">{t.reserve.price}</p>
+            <p className="display mt-2 text-5xl font-bold tracking-tight sm:text-6xl">
+              {t.reserve.price}
+            </p>
           </div>
           <ul className="mt-10 space-y-3">
             {t.reserve.includes.map((i, idx) => (
