@@ -30,9 +30,7 @@ function Block({
         reverse ? "lg:[&>div:first-child]:order-2" : ""
       }`}
     >
-      <div
-        className={`overflow-hidden rounded-3xl ${bg} ${seen ? "revealed" : "reveal"}`}
-      >
+      <div className={`overflow-hidden rounded-3xl ${bg} ${seen ? "revealed" : "reveal"}`}>
         <img
           src={img}
           alt={alt}
@@ -43,7 +41,9 @@ function Block({
       <div className={seen ? "revealed" : "reveal"} style={{ animationDelay: "120ms" }}>
         <p className="tracked text-[0.7rem] font-semibold text-foreground/60">{tag}</p>
         <h3 className="mt-3 text-balance text-3xl font-bold tracking-tight sm:text-5xl">{h}</h3>
-        <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">{p}</p>
+        <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
+          {p}
+        </p>
       </div>
     </div>
   );
@@ -70,7 +70,7 @@ export function Lifestyle() {
           h={t.lifestyle.h2}
           p={t.lifestyle.p2}
           reverse
-          imgClassName="object-cover"
+          imgClassName="object-contain p-8 sm:p-14"
           bg="bg-secondary"
         />
       </div>

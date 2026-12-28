@@ -166,16 +166,53 @@ export function Hero() {
         </Tilt>
       </div>
 
-      {/* Marquee strip with campaign image preview */}
-      <div className="relative border-t border-white/10 bg-black/60 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center gap-6 px-5 py-4 text-[0.7rem] uppercase tracking-[0.24em] text-white/55 sm:px-8">
-          <span className="text-[var(--neon)]">●</span>
-          <span>Towards the Future City</span>
-          <span className="hidden sm:inline">·</span>
-          <span className="hidden sm:inline text-[var(--gold)]">59,000 บาท</span>
-          <span className="hidden md:inline">·</span>
-          <span className="hidden md:inline">5 ปี / 1,500 รอบชาร์จ</span>
-          <span className="ml-auto hidden md:inline">{t.hero.scroll} ↓</span>
+      {/* Spec ticker — seamless loop, second copy is decorative for screen readers */}
+      <div
+        className="relative overflow-hidden border-t border-white/10 bg-black/60 backdrop-blur"
+        aria-label="Key specs"
+      >
+        <div className="ticker-track flex items-center gap-0 py-4 text-[0.7rem] uppercase tracking-[0.24em] text-white/60">
+          {[0, 1].map((copy) => (
+            <div
+              key={copy}
+              aria-hidden={copy === 1}
+              className="flex shrink-0 items-center gap-10 pr-10 pl-10"
+            >
+              <span className="flex items-center gap-2">
+                <span className="text-[var(--neon)]" aria-hidden="true">
+                  ●
+                </span>{" "}
+                ALTANI P1
+              </span>
+              <span className="flex items-center gap-2 whitespace-nowrap">
+                <span className="text-[var(--ember)]" aria-hidden="true">
+                  ●
+                </span>{" "}
+                105 km/h
+              </span>
+              <span className="flex items-center gap-2 whitespace-nowrap">
+                <span className="text-[var(--neon)]" aria-hidden="true">
+                  ●
+                </span>{" "}
+                120 km
+              </span>
+              <span className="flex items-center gap-2 whitespace-nowrap">
+                <span className="text-[var(--gold)]" aria-hidden="true">
+                  ●
+                </span>{" "}
+                {t.hero.price}
+              </span>
+              <span className="flex items-center gap-2 whitespace-nowrap">
+                <span className="text-[var(--neon)]" aria-hidden="true">
+                  ●
+                </span>{" "}
+                OTA · App · Anti-theft
+              </span>
+            </div>
+          ))}
+        </div>
+        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-44 items-center justify-end bg-gradient-to-l from-black via-black/80 to-transparent pr-5 text-white/60 md:flex">
+          {t.hero.scroll} ↓
         </div>
       </div>
 

@@ -7,6 +7,14 @@ function CountUp({ value, active }: { value: string; active: boolean }) {
   const isNumber = !isNaN(numeric) && /^[\d.,]+$/.test(value);
   const [n, setN] = useState(isNumber ? 0 : numeric);
   useEffect(() => {
+    // Reduced-motion users see the final figure immediately.
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setN(numeric);
+      return;
+    }
     if (!active || !isNumber) return;
     const dur = 1400;
     const start = performance.now();
@@ -55,7 +63,7 @@ export function Stats() {
                   <span className="ml-1 text-base font-medium text-[var(--neon)]">{it.u}</span>
                 )}
               </div>
-              <div className="mt-3 text-xs uppercase tracking-wider text-white/55">{it.l}</div>
+              <div className="mt-3 text-xs uppercase tracking-wider text-white/60">{it.l}</div>
             </div>
           ))}
         </div>

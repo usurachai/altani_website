@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useT, useLang } from "@/lib/i18n";
 import { Tilt } from "@/components/altani/Tilt";
+import { SectionHeading } from "./Section";
 import greyFrontUrl from "@/assets/altani/grey-front.jpg";
 import greySideUrl from "@/assets/altani/grey-side.jpg";
 import greenFrontUrl from "@/assets/altani/green-front.jpg";
@@ -12,10 +13,62 @@ import whitePinkSideUrl from "@/assets/altani/white-pink-side.jpg";
 
 // theme = drives global --neon / --ember / page tint when user picks a colorway
 export const COLORS = [
-  { id: "grey",  nameTh: "เทา",   nameEn: "Grey",  body: "#8a8d92", seat: "#1a1a1a", accent: "#c9cdd3", theme: "#c9cdd3", themeWarm: "#6b7280", bg: "#e9ebee", fg: "#0f1115", front: greyFrontUrl,  side: greySideUrl },
-  { id: "black", nameTh: "ดำ",    nameEn: "Black", body: "#1a1a1a", seat: "#5a3a22", accent: "#2d2d2d", theme: "#c6f432", themeWarm: "#ff3b30", bg: "#070707", fg: "#f5f7ea", front: blackFrontUrl, side: blackSideUrl },
-  { id: "white", nameTh: "ขาว",   nameEn: "White", body: "#ececea", seat: "#d99aa8", accent: "#ffffff", theme: "#f7c7d0", themeWarm: "#e85a7a", bg: "#fff5f7", fg: "#1a0c10", front: whiteFrontUrl, side: whitePinkSideUrl },
-  { id: "green", nameTh: "เขียว", nameEn: "Green", body: "#5a6648", seat: "#4a5236", accent: "#7a8866", theme: "#9bbf6a", themeWarm: "#5a6648", bg: "#0f1410", fg: "#eaf2dc", front: greenFrontUrl, side: greenSideUrl },
+  {
+    id: "grey",
+    nameTh: "เทา",
+    nameEn: "Grey",
+    body: "#8a8d92",
+    seat: "#1a1a1a",
+    accent: "#c9cdd3",
+    theme: "#c9cdd3",
+    themeWarm: "#6b7280",
+    bg: "#e9ebee",
+    fg: "#0f1115",
+    front: greyFrontUrl,
+    side: greySideUrl,
+  },
+  {
+    id: "black",
+    nameTh: "ดำ",
+    nameEn: "Black",
+    body: "#1a1a1a",
+    seat: "#5a3a22",
+    accent: "#2d2d2d",
+    theme: "#c6f432",
+    themeWarm: "#ff3b30",
+    bg: "#070707",
+    fg: "#f5f7ea",
+    front: blackFrontUrl,
+    side: blackSideUrl,
+  },
+  {
+    id: "white",
+    nameTh: "ขาว",
+    nameEn: "White",
+    body: "#ececea",
+    seat: "#d99aa8",
+    accent: "#ffffff",
+    theme: "#f7c7d0",
+    themeWarm: "#e85a7a",
+    bg: "#fff5f7",
+    fg: "#1a0c10",
+    front: whiteFrontUrl,
+    side: whitePinkSideUrl,
+  },
+  {
+    id: "green",
+    nameTh: "เขียว",
+    nameEn: "Green",
+    body: "#5a6648",
+    seat: "#4a5236",
+    accent: "#7a8866",
+    theme: "#9bbf6a",
+    themeWarm: "#5a6648",
+    bg: "#0f1410",
+    fg: "#eaf2dc",
+    front: greenFrontUrl,
+    side: greenSideUrl,
+  },
 ];
 
 export function Colors() {
@@ -50,20 +103,16 @@ export function Colors() {
     <section id="colors" className="bg-background py-28 sm:py-36">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <p className="tracked text-[0.7rem] font-semibold text-foreground/60">{t.colors.eyebrow}</p>
-            <h2 className="mt-3 text-balance text-4xl font-bold tracking-tight sm:text-5xl">
-              {t.colors.heading}
-            </h2>
-            <p className="mt-4 text-muted-foreground">{t.colors.sub}</p>
-          </div>
+          <SectionHeading eyebrow={t.colors.eyebrow} title={t.colors.heading} sub={t.colors.sub} />
           <div className="flex items-center gap-1 rounded-full border border-border bg-card p-0.5 text-xs font-semibold">
             {(["side", "front"] as const).map((v) => (
               <button
                 key={v}
                 onClick={() => setView(v)}
                 className={`rounded-full px-3 py-1.5 capitalize transition ${
-                  view === v ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"
+                  view === v
+                    ? "bg-foreground text-background"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {v}
@@ -76,7 +125,9 @@ export function Colors() {
           <Tilt max={6}>
             <div
               className="relative aspect-[5/4] w-full overflow-hidden rounded-[2.5rem] transition-colors duration-700"
-              style={{ background: `radial-gradient(120% 80% at 50% 100%, ${c.accent}, ${c.body})` }}
+              style={{
+                background: `radial-gradient(120% 80% at 50% 100%, ${c.accent}, ${c.body})`,
+              }}
             >
               <img
                 key={`${c.id}-${view}`}
@@ -128,7 +179,14 @@ export function Colors() {
                   aria-hidden
                 >
                   {i === active && (
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="3">
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="black"
+                      strokeWidth="3"
+                    >
                       <path d="M5 12l4 4 10-10" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   )}

@@ -40,13 +40,13 @@
   --radius: 0.75rem;
 
   /* ALTANI brand */
-  --ink: oklch(0.14 0.005 270);          /* #0A0A0A near-black */
+  --ink: oklch(0.14 0.005 270); /* #0A0A0A near-black */
   --ink-soft: oklch(0.22 0.005 270);
-  --neon: oklch(0.92 0.22 130);          /* electric lime ~#C6F432 */
+  --neon: oklch(0.92 0.22 130); /* electric lime ~#C6F432 */
   --neon-glow: oklch(0.95 0.18 130);
-  --silver: oklch(0.82 0.005 270);       /* metallic silver */
-  --ember: oklch(0.62 0.24 25);          /* electric red */
-  --gold:  oklch(0.82 0.13 85);          /* subtle gold */
+  --silver: oklch(0.82 0.005 270); /* metallic silver */
+  --ember: oklch(0.62 0.24 25); /* electric red */
+  --gold: oklch(0.82 0.13 85); /* subtle gold */
 
   --background: oklch(1 0 0);
   --foreground: var(--ink);
@@ -89,28 +89,71 @@
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; }
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    /* keep anchored sections clear of the fixed header */
+    scroll-padding-top: 5.25rem;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
-    transition: background-color .6s ease, color .6s ease;
+    transition:
+      background-color 0.6s ease,
+      color 0.6s ease;
+  }
+  /* one consistent, visible keyboard focus treatment across the site */
+  :focus-visible {
+    outline: 2px solid var(--neon);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
-@utility text-balance { text-wrap: balance; }
+/* Users who ask for less motion get stillness: no entrance choreography,
+   no float/streak/pulse loops, no scroll-jacking. Count-up and JS-driven
+   effects are handled in their components. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+  } /* content must stay visible, never stuck hidden */
+  .revealed,
+  .revealed-fade {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
 
 @utility neon-glow {
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--neon) 60%, transparent),
-              0 8px 40px -8px color-mix(in oklab, var(--neon) 60%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--neon) 60%, transparent),
+    0 8px 40px -8px color-mix(in oklab, var(--neon) 60%, transparent);
 }
 
 @utility ember-glow {
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--ember) 55%, transparent),
-              0 10px 50px -10px color-mix(in oklab, var(--ember) 70%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--ember) 55%, transparent),
+    0 10px 50px -10px color-mix(in oklab, var(--ember) 70%, transparent);
 }
 
 @utility chrome-text {
@@ -123,7 +166,10 @@
 @utility tactile-btn {
   position: relative;
   isolation: isolate;
-  transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s ease, filter .25s ease;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
 }
 @utility tactile-btn-hover {
   transform: translateY(-1px);
@@ -131,25 +177,60 @@
 }
 
 @keyframes streak {
-  0% { transform: translateX(-120%) skewX(-12deg); opacity: 0; }
-  20% { opacity: .8; }
-  100% { transform: translateX(220%) skewX(-12deg); opacity: 0; }
+  0% {
+    transform: translateX(-120%) skewX(-12deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateX(220%) skewX(-12deg);
+    opacity: 0;
+  }
 }
 @utility streak {
   animation: streak 5.5s ease-in-out infinite;
 }
 
-@keyframes floatY {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
-@utility float-y { animation: floatY 6s ease-in-out infinite; }
+@utility ticker-track {
+  width: max-content;
+  animation: ticker 30s linear infinite;
+  will-change: transform;
+}
+
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@utility float-y {
+  animation: floatY 6s ease-in-out infinite;
+}
 
 @keyframes pulseRing {
-  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--neon) 50%, transparent); }
-  100% { box-shadow: 0 0 0 22px transparent; }
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--neon) 50%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 22px transparent;
+  }
 }
-@utility pulse-ring { animation: pulseRing 2.4s ease-out infinite; }
+@utility pulse-ring {
+  animation: pulseRing 2.4s ease-out infinite;
+}
 
 @utility hairline {
   border-top: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
@@ -173,12 +254,22 @@
 }
 
 @keyframes reveal-up {
-  from { opacity: 0; transform: translateY(28px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 @keyframes reveal-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @utility reveal {
@@ -192,8 +283,15 @@
 }
 
 @keyframes scroll-hint {
-  0%, 100% { transform: translateY(0); opacity: 0.5; }
-  50% { transform: translateY(8px); opacity: 1; }
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
 }
 @utility scroll-hint {
   animation: scroll-hint 2s ease-in-out infinite;
