@@ -82,13 +82,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "ALTANI" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#0A0A0A" },
+      { name: "theme-color", content: "#FFFFFF" },
       { property: "og:title", content: "ALTANI" },
       { name: "twitter:title", content: "ALTANI" },
       { property: "og:description", content: "ALTANI P1 Electric — By Your Side, On Every Road." },
       { name: "twitter:description", content: "ALTANI P1 Electric — By Your Side, On Every Road." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/4d00e35a-b4ad-456f-b7c9-93abe326458a/id-preview-0797a143--fe008fae-d6b5-4222-b0c5-b0a7446e88f7.lovable.app-1781146883742.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/4d00e35a-b4ad-456f-b7c9-93abe326458a/id-preview-0797a143--fe008fae-d6b5-4222-b0c5-b0a7446e88f7.lovable.app-1781146883742.png" },
+      {
+        property: "og:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/4d00e35a-b4ad-456f-b7c9-93abe326458a/id-preview-0797a143--fe008fae-d6b5-4222-b0c5-b0a7446e88f7.lovable.app-1781146883742.png",
+      },
+      {
+        name: "twitter:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/4d00e35a-b4ad-456f-b7c9-93abe326458a/id-preview-0797a143--fe008fae-d6b5-4222-b0c5-b0a7446e88f7.lovable.app-1781146883742.png",
+      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -96,7 +104,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Prompt:wght@300;400;500;600&display=swap",
       },
     ],
   }),
